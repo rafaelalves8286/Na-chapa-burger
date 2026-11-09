@@ -1,0 +1,24 @@
+# Dependências e builds
+node_modules/
+dist/
+.angular/
+target/
+build/
+out-tsc/
+
+# Segredos e configuração local (RNF12: nada de segredo no Git)
+.env
+.env.*
+application-local.yml
+application-local.properties
+*.pem
+*.key
+
+# IDE / sistema
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+.DS_Store
+Thumbs.db
+*.log

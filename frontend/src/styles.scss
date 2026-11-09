@@ -1,0 +1,152 @@
+@use '@angular/material' as mat;
+
+// Fontes hospedadas no próprio projeto (npm): funcionam offline e sem depender de CDN.
+@use 'material-icons/iconfont/material-icons.css';
+@use '@fontsource-variable/bricolage-grotesque';
+@use '@fontsource-variable/dm-sans';
+
+html {
+  color-scheme: dark;
+  @include mat.theme((
+    color: (theme-type: dark, primary: mat.$chartreuse-palette, tertiary: mat.$chartreuse-palette),
+    typography: (plain-family: 'DM Sans Variable, sans-serif', brand-family: 'Bricolage Grotesque Variable, sans-serif'),
+    density: 0,
+  ));
+}
+
+:root {
+  // Paleta da marca (Na Chapa Burger)
+  --bb-black: #101010;
+  --bb-black-2: #161616;
+  --bb-surface: #1a1a1a;
+  --bb-surface-2: #202020;
+  --bb-white: #ffffff;
+  --bb-lime: #c8ff00;
+  --bb-lime-deep: #aadd00;
+
+  // Tokens usados pelos componentes (mantêm os nomes antigos --bb-* para herdar em tudo)
+  --bb-ink: #ffffff;
+  --bb-cream: var(--bb-black);     // fundo da página
+  --bb-paper: var(--bb-surface);   // superfície dos cards
+  --bb-ember: var(--bb-lime);      // cor de destaque (antes era laranja)
+  --bb-ember-deep: var(--bb-lime-deep);
+  --bb-gold: var(--bb-lime);
+  --bb-line: #2b2b2b;
+  --bb-muted: #9a9a9a;
+  --bb-ok: #8bed9f;
+  --bb-radius: 16px;
+  --bb-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 10px 30px rgb(0 0 0 / 45%);
+
+  // Sobrescreve tokens do Material para casar com a paleta
+  --mat-sys-primary: #c8ff00;
+  --mat-sys-on-primary: #101010;
+  --mat-sys-background: var(--bb-black);
+  --mat-sys-surface: var(--bb-surface);
+  --mat-sys-on-surface: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bb-black);
+  color: var(--bb-white);
+  font-family: 'DM Sans Variable', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display {
+  font-family: 'Bricolage Grotesque Variable', 'DM Sans Variable', sans-serif;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+a { color: var(--bb-lime); }
+
+/* ---------- utilitários compartilhados ---------- */
+.container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.container-sm { max-width: 520px; }
+.container-md { max-width: 820px; }
+.page { padding: 28px 0 64px; }
+.page-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; margin-bottom: 6px; }
+.page-sub { color: var(--bb-muted); margin: 0 0 24px; }
+
+.panel {
+  background: var(--bb-surface);
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius);
+  padding: 24px;
+  box-shadow: var(--bb-shadow);
+}
+
+.price { font-family: 'Bricolage Grotesque Variable', sans-serif; font-weight: 700; color: var(--bb-lime); white-space: nowrap; }
+.muted { color: var(--bb-muted); }
+.row { display: flex; align-items: center; gap: 12px; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.spacer { flex: 1; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.full { width: 100%; }
+
+.centered { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 56px 16px; color: var(--bb-muted); }
+.centered mat-icon { width: 56px; height: 56px; font-size: 56px; color: var(--bb-lime); opacity: .9; }
+.centered h2 { color: var(--bb-white); font-size: 1.4rem; }
+
+.erro-box {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: #2a1512; color: #ff9d92; border: 1px solid #5a241d;
+  padding: 12px 14px; border-radius: 12px; font-size: .95rem;
+}
+
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .02em;
+  background: #2a2a2a; color: #d6d6d6;
+}
+.chip-ok { background: rgb(200 255 0 / 16%); color: var(--bb-lime); }
+.chip-erro { background: #3a1a16; color: #ff8a7d; }
+.chip-andamento { background: rgb(200 255 0 / 12%); color: var(--bb-lime); }
+
+/* Visual do prato quando não há foto (foto_url é opcional) */
+.prato-visual {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(120% 120% at 70% 0%, rgb(200 255 0 / 18%) 0%, transparent 55%),
+    linear-gradient(145deg, #232323 0%, #141414 100%);
+  color: var(--bb-lime);
+}
+.prato-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.prato-visual mat-icon { width: 64px; height: 64px; font-size: 64px; filter: drop-shadow(0 4px 10px rgb(0 0 0 / 50%)); }
+.prato-visual.cat-2 { color: #ffe27a; }
+.prato-visual.cat-3 { color: #8fd3e8; }
+.prato-visual.cat-4 { color: #e0a06a; }
+
+/* Stepper de quantidade (− 2 +) */
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--bb-line); border-radius: 999px; background: var(--bb-surface-2); }
+.qty button { width: 36px; height: 36px; border: 0; background: transparent; border-radius: 50%; cursor: pointer; color: var(--bb-white); display: grid; place-items: center; }
+.qty button:hover:not(:disabled) { background: rgb(200 255 0 / 14%); color: var(--bb-lime); }
+.qty button:disabled { opacity: .35; cursor: default; }
+.qty span { min-width: 28px; text-align: center; font-weight: 700; }
+
+/* Botões principais — lime com texto preto (contraste correto) */
+.btn-ember.mat-mdc-unelevated-button:not(:disabled) {
+  --mdc-filled-button-container-color: var(--bb-lime);
+  --mat-button-filled-container-color: var(--bb-lime);
+  --mdc-filled-button-label-text-color: #101010;
+  --mat-button-filled-label-text-color: #101010;
+  background-color: var(--bb-lime);
+  color: #101010;
+  font-weight: 700;
+}
+.btn-ember.mat-mdc-unelevated-button:not(:disabled):hover { background-color: var(--bb-lime-deep); }
+.btn-ember.mat-mdc-unelevated-button mat-icon { color: #101010; }
+.btn-lg.mat-mdc-unelevated-button, .btn-lg.mat-mdc-outlined-button { height: 52px; padding: 0 28px; font-size: 1rem; font-weight: 700; border-radius: 14px; }
+
+/* Toasts */
+.toast-sucesso { --mat-snack-bar-container-color: #c8ff00; --mat-snack-bar-supporting-text-color: #101010; --mat-snack-bar-button-color: #101010; }
+.toast-erro { --mat-snack-bar-container-color: #5a241d; --mat-snack-bar-supporting-text-color: #fff; --mat-snack-bar-button-color: #ffd6d1; }
+
+@media (max-width: 640px) {
+  .panel { padding: 18px; }
+}
