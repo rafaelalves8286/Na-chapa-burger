@@ -123,13 +123,12 @@ frontend/  App Angular (core: models/services/guards; layouts; features: cliente
 | Estoque (baixa/estorno, entradas, ajustes) | ✅ |
 | Dashboard financeiro | ✅ |
 | Gestão de usuários | ✅ |
-| Fornecedores e compras | 🚧 em desenvolvimento |
+| Fornecedores e compras | ✅ |
 | Deploy em produção | 🚧 pendente |
 
 ---
 
 ## 🗺️ Próximos passos
 
-1. **Fornecedores e compras** — cadastro de fornecedores e registro de compras que alimentam o estoque.
-2. **Deploy** — publicar o back-end, o front-end e o banco em nuvem e preencher as URLs de produção acima.
-3. **Documentação final** — vídeo de demonstração (~5 min) e ajustes finais do README.
+1. **Deploy** — publicar o back-end, o front-end e o banco em nuvem e preencher as URLs de produção acima.
+2. **Documentação final** — vídeo de demonstração (~5 min) e ajustes finais do README.
