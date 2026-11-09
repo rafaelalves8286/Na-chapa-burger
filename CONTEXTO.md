@@ -106,3 +106,10 @@
 - Front: usuario.model ganhou UsuarioAdminPayload. admin-usuario.service (listar/criar/atualizar/mudarStatus). usuario-form-dialog (nome,email,perfil,telefone,senha opc,endereco,ativo; senha obrigatória só na criação). usuarios.ts (tabela com selo "você", perfil admin destacado, inativo esmaecido, toggle da própria conta desabilitado). Rota /admin/usuarios (ADMIN) + item "Usuários" (group) no menu (ADMIN).
 - Testado via Playwright (lista + edição). ng build OK, tree-sitter OK. SEM migration.
 - Restante: bloco 7 (fornecedores/compras); deploy + README + vídeo.
+
+## Bloco 7 COMPLETO (fornecedores e compras)
+- Back: entidades Fornecedor, PedidoCompra, PedidoCompraItem, enum StatusCompra (RASCUNHO/ENVIADO/RECEBIDO/CANCELADO). Repos FornecedorRepository, PedidoCompraRepository (@EntityGraph). DTOs Fornecedor(Request/Response), Compra(Request/Item/Response). FornecedorService (CRUD, CNPJ único). CompraService: criar (rascunho, calcula total), receber (gera ENTRADA/COMPRA no estoque ligada ao pedido_compra_id + atualiza custoUnitario do ingrediente), cancelar (só se não recebida). Controllers FornecedorController /api/admin/fornecedores e CompraController /api/admin/compras (ADMIN/GERENTE). Reusa MudarStatusIngredienteRequest p/ status do fornecedor.
+- Migration V7__seed_fornecedores.sql: 4 fornecedores de exemplo.
+- Front: models fornecedor/compra, admin-compras.service. Diálogos fornecedor-form-dialog e compra-form-dialog (FormArray com total ao vivo). compras.ts com abas Compras/Fornecedores, status coloridos, ações receber/cancelar só em não-recebidas. Rota /admin/compras (ADMIN/GERENTE) + item "Compras" (local_shipping) no menu.
+- Testado via Playwright (abas + nova compra). ng build OK, tree-sitter OK.
+- FUNCIONALIDADES 100% COMPLETAS. Falta só: DEPLOY (back+front+banco na nuvem, URLs no README) + vídeo.

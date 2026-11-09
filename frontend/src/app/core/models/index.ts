@@ -6,3 +6,5 @@ export * from './ingrediente.model';
 export * from './ficha.model';
 export * from './estoque.model';
 export * from './dashboard.model';
+export * from './fornecedor.model';
+export * from './compra.model';

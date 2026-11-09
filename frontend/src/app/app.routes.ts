@@ -75,6 +75,11 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/estoque/estoque').then((m) => m.Estoque),
       },
       {
+        path: 'compras', title: 'Compras · Na Chapa Burger',
+        canActivate: [roleGuard], data: { roles: ['ADMIN', 'GERENTE'] },
+        loadComponent: () => import('./features/admin/compras/compras').then((m) => m.Compras),
+      },
+      {
         path: 'usuarios', title: 'Usuários · Na Chapa Burger',
         canActivate: [roleGuard], data: { roles: ['ADMIN'] },
         loadComponent: () => import('./features/admin/usuarios/usuarios').then((m) => m.Usuarios),

@@ -71,6 +71,7 @@ export class AdminLayout {
     { rotulo: 'Cozinha', icone: 'soup_kitchen', rota: '/admin/pedidos', perfis: ['ADMIN', 'GERENTE', 'COZINHEIRO'] },
     { rotulo: 'Cardápio', icone: 'restaurant_menu', rota: '/admin/cardapio', perfis: ['ADMIN', 'GERENTE'] },
     { rotulo: 'Estoque', icone: 'inventory_2', rota: '/admin/estoque', perfis: ['ADMIN', 'GERENTE'] },
+    { rotulo: 'Compras', icone: 'local_shipping', rota: '/admin/compras', perfis: ['ADMIN', 'GERENTE'] },
     { rotulo: 'Dashboard', icone: 'dashboard', rota: '/admin', perfis: ['ADMIN', 'GERENTE'] },
     { rotulo: 'Usuários', icone: 'group', rota: '/admin/usuarios', perfis: ['ADMIN'] },
   ];
