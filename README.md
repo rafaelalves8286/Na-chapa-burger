@@ -1,82 +1,135 @@
 # Na Chapa Burger · Comanda Digital
 
-Sistema de pedidos para uma **dark kitchen de hambúrguer** (trabalho final · UNASP SP · Desenvolvimento Full-Stack · Prof. Thiago Silva).
+Sistema web completo de pedidos e gestão para uma **dark kitchen de hambúrguer**. O cliente monta o pedido pelo site; a cozinha acompanha e dá andamento; a gerência controla cardápio, fichas técnicas, custos e estoque; e o administrador acompanha o resultado financeiro e gerencia a equipe.
 
-- **Front-end:** Angular + Angular Material + TypeScript
-- **Back-end:** Spring Boot 3 (Java 17+), Spring Security + JWT, Spring Data JPA, Flyway, Swagger
-- **Banco:** MySQL 8 (migrations com Flyway)
+> Trabalho final de Desenvolvimento Full-Stack · UNASP SP.
 
-## URLs de produção
+---
 
-> Preencher quando o deploy estiver no ar (RNF13).
+## ✨ O que o sistema faz
+
+**Cliente (site público)**
+- Navega pelo cardápio por categorias, com fotos e descrição
+- Escolhe sabores quando o item exige (ex.: refrigerante) e monta o carrinho
+- Cria conta, finaliza o pedido e acompanha o status em tempo real
+
+**Cozinha**
+- Painel dos pedidos em andamento, com os detalhes de cada item
+- Avança o status do pedido pelo fluxo (recebido → confirmado → em preparo → pronto → saiu → finalizado)
+
+**Gerência**
+- CRUD de cardápio (categorias e pratos, com upload de foto)
+- **Ficha técnica** de cada prato e cálculo automático de **custo** e **food cost %** (com alerta quando passa de 35%)
+- **Estoque**: saldo de cada ingrediente, baixa automática na confirmação do pedido e estorno no cancelamento, entradas e ajustes manuais, alerta de estoque mínimo
+
+**Administração**
+- **Dashboard financeiro**: faturamento, ticket médio, CMV, lucro/margem, vendas por dia e ranking dos mais vendidos
+- **Gestão de usuários**: cadastro e controle de acesso da equipe (admin, gerente, cozinheiro) e dos clientes
+
+Cada perfil enxerga só o que lhe compete (controle de acesso por papel).
+
+---
+
+## 🧰 Tecnologias
+
+| Camada | Stack |
+| --- | --- |
+| Front-end | Angular + Angular Material + TypeScript |
+| Back-end | Spring Boot 3 (Java 17+), Spring Security + JWT, Spring Data JPA, Flyway, Swagger |
+| Banco | MySQL 8 (migrations versionadas com Flyway) |
+
+---
+
+## 🌐 Ambiente de produção
+
+> Preenchido quando o deploy estiver no ar.
 
 | Camada | URL |
 | --- | --- |
 | Front-end | _a definir_ |
-| Back-end / Swagger | _a definir_ (`/swagger-ui.html`) |
-| Banco | MySQL gerenciado em nuvem _(a definir)_ |
+| Back-end (API + Swagger) | _a definir_ (`/swagger-ui.html`) |
 
-## Como rodar o front-end
+---
 
-Requisitos: Node 20+ e npm.
+## 🔑 Usuários de teste
 
+Todos com a senha **`senha123`**:
+
+| Perfil | E-mail |
+| --- | --- |
+| Administrador | `admin@email.com` |
+| Gerente | `gerente@email.com` |
+| Cozinheiro | `cozinheiro@email.com` |
+
+Clientes são criados pela própria tela de cadastro do site.
+
+---
+
+## ▶️ Como rodar localmente
+
+**Pré-requisitos:** Java 17+, Node 20+ e MySQL 8.
+
+### 1. Banco de dados
+No MySQL, crie o banco e o usuário do projeto:
+```sql
+CREATE DATABASE comanda_digital CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE USER 'comanda'@'localhost' IDENTIFIED BY 'SUA_SENHA';
+GRANT ALL PRIVILEGES ON comanda_digital.* TO 'comanda'@'localhost';
+```
+
+### 2. Back-end
+Na pasta `backend`, crie um arquivo `.env` com a senha do banco e o segredo do JWT (não vai para o Git):
+```
+DB_URL=jdbc:mysql://localhost:3306/comanda_digital
+DB_USER=comanda
+DB_PASSWORD=SUA_SENHA
+JWT_SECRET=uma-chave-bem-grande-e-secreta
+```
+Depois rode:
+```bash
+cd backend
+./mvnw spring-boot:run        # Windows: .\mvnw.cmd spring-boot:run
+```
+O Flyway cria as tabelas e os dados iniciais na primeira execução.
+API em `http://localhost:8080` · Swagger em `http://localhost:8080/swagger-ui.html`.
+
+### 3. Front-end
 ```bash
 cd frontend
 npm install
-npm start          # abre em http://localhost:4200
+npm start                     # abre em http://localhost:4200
 ```
+O front consome a API em `http://localhost:8080/api` (configurável em `src/environments/`).
 
-Por padrão o front roda em **modo mock** (`useMock: true` em `src/environments/environment.ts`):
-os dados são falsos e ficam no navegador, então dá para testar o fluxo do cliente sem o back.
-Contas de teste (senha `senha123`): `admin@email.com`, `gerente@email.com`, `cozinheiro@email.com`.
-Clientes são criados pela tela de cadastro.
+---
 
-Para usar o back real: `useMock: false` e ajuste `apiUrl` nos arquivos de `src/environments/`.
-
-## Como rodar o back-end
-
-Requisitos: Java 17+ e MySQL 8 (o Maven vem junto, pelo `mvnw`).
-
-1. Crie o banco e um usuário só para o projeto (no MySQL):
-   ```sql
-   CREATE DATABASE comanda_digital CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-   CREATE USER 'comanda'@'localhost' IDENTIFIED BY 'SUA_SENHA';
-   GRANT ALL PRIVILEGES ON comanda_digital.* TO 'comanda'@'localhost';
-   ```
-2. Na pasta `backend`, copie `.env.example` para `.env` e preencha a senha do banco e o `JWT_SECRET` (o `.env` não vai para o Git).
-3. Rode:
-   ```bash
-   cd backend
-   .\mvnw.cmd spring-boot:run      # Windows  (Linux/Mac: ./mvnw spring-boot:run)
-   ```
-   O Flyway cria as tabelas e o seed sozinho na primeira execução.
-4. Swagger: http://localhost:8080/swagger-ui.html · Teste rápido: http://localhost:8080/api/health
-
-Seed: `admin@email.com` / `senha123` (também `gerente@email.com` e `cozinheiro@email.com`, mesma senha).
-Para o front usar este back: `useMock: false` em `frontend/src/environments/environment.ts`.
-
-## Estrutura do front
+## 📁 Estrutura
 
 ```
-frontend/src/app
-├── core/           models (contrato da API), services, guards, interceptor, mock
-├── layouts/        cliente-layout e admin-layout
-└── features/
-    ├── cliente/    cardápio, prato, carrinho, login, cadastro, checkout, pedido, meus pedidos
-    └── admin/      painel (em construção)
+backend/   API Spring Boot (models, repositories, services, controllers, security, migrations Flyway)
+frontend/  App Angular (core: models/services/guards; layouts; features: cliente e admin)
 ```
 
-## Status dos blocos de funcionalidade (SRS seção 9.2)
+---
 
-| # | Bloco | Front | Back |
-| - | ----- | :---: | :--: |
-| 1 | Cardápio público e carrinho | ✅ (mock) | ✅ |
-| 2 | Jornada do pedido do cliente | ✅ | ✅ |
-| 3 | CRUD de cardápio | ✅ | ✅ |
-| 4 | Ficha técnica e custos | ⬜ | ⬜ |
-| 5 | Pedidos e cozinha | ✅ (tela da cozinha) | ✅ |
-| 6 | Integração pedido-estoque | ⬜ | ⬜ |
-| 7 | Fornecedores e compras | ⬜ | ⬜ |
-| 8 | Controle de estoque | ⬜ | ⬜ |
-| 9 | Dashboard | ⬜ | ⬜ |
-| 10 | Autenticação e RBAC | ✅ (guards/interceptor) | 🟡 JWT/BCrypt/login/cadastro (falta CRUD de usuários) |
+## ✅ Status
+
+| Módulo | Situação |
+| --- | :---: |
+| Autenticação, perfis e controle de acesso | ✅ |
+| Cardápio público, carrinho e pedido do cliente | ✅ |
+| Painel da cozinha | ✅ |
+| Cardápio, ficha técnica e custo/food cost | ✅ |
+| Estoque (baixa/estorno, entradas, ajustes) | ✅ |
+| Dashboard financeiro | ✅ |
+| Gestão de usuários | ✅ |
+| Fornecedores e compras | 🚧 em desenvolvimento |
+| Deploy em produção | 🚧 pendente |
+
+---
+
+## 🗺️ Próximos passos
+
+1. **Fornecedores e compras** — cadastro de fornecedores e registro de compras que alimentam o estoque.
+2. **Deploy** — publicar o back-end, o front-end e o banco em nuvem e preencher as URLs de produção acima.
+3. **Documentação final** — vídeo de demonstração (~5 min) e ajustes finais do README.
