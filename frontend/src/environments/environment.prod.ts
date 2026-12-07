@@ -1,7 +1,7 @@
 // Ambiente de PRODUÇÃO (ng build).
-// TODO: quando o back estiver no ar, troque apiUrl pela URL do Render/Railway e useMock para false.
+// Troque apiUrl pela URL do back no Render (termina em /api).
 export const environment = {
   production: true,
   apiUrl: 'https://SEU-BACKEND.onrender.com/api',
-  useMock: true,
+  useMock: false,
 };

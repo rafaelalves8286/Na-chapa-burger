@@ -80,9 +80,9 @@ GRANT ALL PRIVILEGES ON comanda_digital.* TO 'comanda'@'localhost';
 ### 2. Back-end
 Na pasta `backend`, crie um arquivo `.env` com a senha do banco e o segredo do JWT (não vai para o Git):
 ```
-DB_URL=jdbc:mysql://localhost:3306/comanda_digital
-DB_USER=comanda
-DB_PASSWORD=SUA_SENHA
+SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/comanda_digital
+SPRING_DATASOURCE_USERNAME=comanda
+SPRING_DATASOURCE_PASSWORD=SUA_SENHA
 JWT_SECRET=uma-chave-bem-grande-e-secreta
 ```
 Depois rode:
