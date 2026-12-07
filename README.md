@@ -42,9 +42,11 @@ Cada perfil enxerga só o que lhe compete (controle de acesso por papel).
 
 ## 🌐 Ambiente de produção
 
+> O back-end roda no plano gratuito do Render e hiberna após inatividade: o primeiro acesso pode levar ~50 segundos.
+
 | Camada | URL |
 | --- | --- |
-| Front-end | _a definir_ |
+| Front-end (site) | https://na-chapa-burger.vercel.app |
 | Back-end (API) | https://na-chapa-burger.onrender.com |
 | Swagger (documentação da API) | https://na-chapa-burger.onrender.com/swagger-ui.html |
 
@@ -123,11 +125,10 @@ frontend/  App Angular (core: models/services/guards; layouts; features: cliente
 | Dashboard financeiro | ✅ |
 | Gestão de usuários | ✅ |
 | Fornecedores e compras | ✅ |
-| Deploy em produção | 🚧 back-end e banco no ar; front-end em publicação |
+| Deploy em produção (Vercel + Render + Aiven MySQL) | ✅ |
 
 ---
 
 ## 🗺️ Próximos passos
 
-1. **Deploy** — publicar o back-end, o front-end e o banco em nuvem e preencher as URLs de produção acima.
-2. **Documentação final** — vídeo de demonstração (~5 min) e ajustes finais do README.
+1. **Documentação final** — DER do banco e ajustes finais do README.
