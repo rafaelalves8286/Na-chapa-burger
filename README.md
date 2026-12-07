@@ -127,8 +127,6 @@ frontend/  App Angular (core: models/services/guards; layouts; features: cliente
 | Fornecedores e compras | ✅ |
 | Deploy em produção (Vercel + Render + Aiven MySQL) | ✅ |
 
+**Projeto concluído e no ar.** 🎉
+
 ---
-
-## 🗺️ Próximos passos
-
-1. **Documentação final** — DER do banco e ajustes finais do README.
