@@ -42,12 +42,11 @@ Cada perfil enxerga só o que lhe compete (controle de acesso por papel).
 
 ## 🌐 Ambiente de produção
 
-> Preenchido quando o deploy estiver no ar.
-
 | Camada | URL |
 | --- | --- |
 | Front-end | _a definir_ |
-| Back-end (API + Swagger) | _a definir_ (`/swagger-ui.html`) |
+| Back-end (API) | https://na-chapa-burger.onrender.com |
+| Swagger (documentação da API) | https://na-chapa-burger.onrender.com/swagger-ui.html |
 
 ---
 
@@ -124,7 +123,7 @@ frontend/  App Angular (core: models/services/guards; layouts; features: cliente
 | Dashboard financeiro | ✅ |
 | Gestão de usuários | ✅ |
 | Fornecedores e compras | ✅ |
-| Deploy em produção | 🚧 pendente |
+| Deploy em produção | 🚧 back-end e banco no ar; front-end em publicação |
 
 ---
 
